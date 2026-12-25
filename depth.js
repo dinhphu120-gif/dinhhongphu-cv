@@ -19,8 +19,8 @@
     const all = (selector, kind) => [...document.querySelectorAll(selector)].map(el => ({ ...place(el), kind }));
     cards = [
       ...all(".hero .panel, .skill .panel, .history, .closing", "card"),
-      ...all(".timeline article", "swing"),
-      ...all("#projects article, .closing > div", "flap")
+      ...all(".zone", "swing"),
+      ...all(".closing > div", "flap")
     ];
     skills = [...document.querySelectorAll(".skill")].map(place);
     units = [...document.querySelectorAll(".unit")];

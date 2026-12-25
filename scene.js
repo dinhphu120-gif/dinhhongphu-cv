@@ -20,7 +20,7 @@
     many(10, (i) => `<path class="grid" d="M${at(i + .5, 0)}L${at(i + .5, 10)}M${at(0, i + .5)}L${at(10, i + .5)}"/>`);
   const cables = cable("uplink", [[2, 2], [2, 5], [5, 5]]) +
     cable("sysadmin", [[5, 5], [5, 2], [8, 2]]) +
-    cable("helpdesk", [[5, 5], [5, 8], [2, 8]]) +
+    cable("team", [[5, 5], [5, 8], [2, 8]]) +
     cable("network", [[5, 5], [8.6, 5], [8.6, 8.4]]);
 
   // Internet và tường lửa
@@ -40,11 +40,11 @@
   });
   // Switch lõi
   const core = box(3.7, 4.1, 0, 2.6, 1.8, .75) + many(8, (i) =>
-    `<g class="${["helpdesk", "sysadmin", "network"][i % 3]}">${onLeft("led", 3.9 + i * .28, 5.9, .24, .18, .26)}</g>`);
+    `<g class="${["team", "sysadmin", "network"][i % 3]}">${onLeft("led", 3.9 + i * .28, 5.9, .24, .18, .26)}</g>`);
   // Máy trạm
   const desk = box(1, 7.1, 0, 2.2, 1.7, .25) + box(1.8, 7.6, .25, .6, .3, .4) + box(1.1, 7.6, .65, 2, .2, 1.35) +
     onLeft("screen", 1.2, 7.8, .75, 1.8, 1.15) +
-    `<g class="helpdesk">${onLeft("led", 1.35, 7.8, 1.55, 1, .14)}</g>${onLeft("line", 1.35, 7.8, 1.25, 1.4, .1)}${onLeft("line", 1.35, 7.8, 1, 1.1, .1)}`;
+    `<g class="team">${onLeft("led", 1.35, 7.8, 1.55, 1, .14)}</g>${onLeft("line", 1.35, 7.8, 1.25, 1.4, .1)}${onLeft("line", 1.35, 7.8, 1, 1.1, .1)}`;
   // Chi nhánh có bộ phát không dây
   const [wx, wy] = at(8.6, 8.4, 1.25).split(" ");
   const branch = box(7.6, 7.6, 0, 2, 1.6, .5) + many(5, (i) => `<g class="network">${onLeft("led", 7.8 + i * .33, 9.2, .15, .2, .2)}</g>`) +
@@ -62,7 +62,7 @@
   ];
   const board = traces.map((points, i) => {
     const d = "M" + points.map((p) => p.join(" ")).join("L"), end = points[points.length - 1];
-    const data = i % 2 ? "" : `<g class="${["helpdesk", "sysadmin", "network"][i / 2 % 3]}"><path class="data" pathLength="100" style="animation-delay:-${i * .9}s" d="${d}"/></g>`;
+    const data = i % 2 ? "" : `<g class="${["team", "sysadmin", "network"][i / 2 % 3]}"><path class="data" pathLength="100" style="animation-delay:-${i * .9}s" d="${d}"/></g>`;
     return `<path d="${d}"/>${data}<circle cx="${end[0]}" cy="${end[1]}" r="6"/>`;
   }).join("");
 
@@ -71,4 +71,35 @@
   document.getElementById("scene").innerHTML = `
     <svg class="board" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${board}</svg>
     <svg class="map" viewBox="-385 -150 770 600">${floor}${lift(12, cables)}${lift(95, firewall)}${lift(170, internet)}${lift(80, servers)}${lift(50, core)}${lift(110, desk)}${lift(135, branch)}</svg>`;
+
+  // Từng thiết bị đứng riêng, dùng ở phần Kinh nghiệm
+  const alone = (view, body) => `<svg viewBox="${view}">${body}</svg>`;
+  window.DEVICES = { network: alone("-70 -45 140 170", firewall), sysadmin: alone("115 15 182 245", servers), team: alone("-285 82 165 170", desk) };
+
+  // Hai tầng hệ thống đứng cạnh phần Kỹ năng: tầng bảo mật ở trên, tầng máy chủ ở dưới, nối nhau bằng cáp dọc
+  const move = (dx, dy, body) => `<g transform="translate(${at(dx, dy)})">${body}</g>`;
+  const float = (x, y, z, body) => `<path class="link" d="M${at(x, y)}L${at(x, y, z - .9)}"/><g transform="translate(${at(x, y, z)})"><g class="bob">${body}</g></g>`;
+  const ground = `<g class="ground">${box(0, 0, -.35, 7, 7, .35)}</g>` +
+    many(7, (i) => `<path class="grid" d="M${at(i + .5, 0)}L${at(i + .5, 7)}M${at(0, i + .5)}L${at(7, i + .5)}"/>`);
+  const drops = [[0, 7], [7, 0]].map(([x, y]) => {
+    const [px, py] = at(x, y).split(" ");
+    return `<path class="drop-line" d="M${px} ${py}v318"/>`;
+  }).join("");
+  const shield = `<path class="badge-shape" d="M0-44 33-31V-6C33 17 19 33 0 41-19 33-33 17-33-6V-31Z"/><path class="badge-mark" d="M-14-3-4 8 15-13"/>`;
+  const cloud = `<path class="badge-shape" d="M-32 20a19 19 0 0 1-3-38A27 27 0 0 1 16-27 22 22 0 0 1 36 20Z"/><path class="badge-mark" d="M0 12V-10M-9-2 0-11 9-2"/>`;
+  const database = many(3, (i) => {
+    const y = -i * 27;
+    return `<path class="face-l" d="M-46 ${y - 22}V${y}A46 26 0 0 0 46 ${y}V${y - 22}Z"/><ellipse class="face-t" cy="${y - 22}" rx="46" ry="26"/><circle class="led" cx="-24" cy="${y + 11}" r="4"/>`;
+  });
+  const backup = box(3.9, 4.3, 0, 2, 1.5, .95) + many(3, (i) => onLeft("slot", 4.05 + i * .6, 5.8, .18, .5, .58) + onLeft("led", 4.15 + i * .6, 5.8, .58, .3, .08));
+  const layer = (body) => `<svg class="layer" viewBox="-250 -118 500 418" aria-hidden="true">${body}</svg>`;
+  window.LAYERS = {
+    network: layer(drops + ground +
+      cable("", [[.2, 4.9], [6.8, 4.9]]) + cable("", [[3.2, 4.9], [3.2, 1.2], [6, 1.2]]) +
+      move(1.2, -.8, firewall) + float(6, 1.2, 2, `<g class="globe" transform="scale(.8)"><circle r="40"/><path d="M-40 0H40M0-40V40M-34-20H34M-34 20H34"/><ellipse rx="19" ry="40"/></g>`) +
+      move(-1.5, -.1, core) + float(1.2, 3, 2.1, shield)),
+    sysadmin: layer(ground +
+      cable("", [[2.4, 1.9], [5, 1.9], [5, 4.3]]) + cable("", [[1.6, 3.7], [1.6, 5.4]]) +
+      move(-6.4, .2, servers) + `<g transform="translate(${at(5, 1.9)})">${database}</g>` + backup + float(1.6, 5.4, 2.1, cloud))
+  };
 })();
