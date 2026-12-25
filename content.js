@@ -41,11 +41,7 @@ window.CV = {
         { name: "VPN", items: ["IPsec Site-to-Site", "GlobalProtect", "SSL VPN"] },
         { name: { vi: "Chuyển mạch Cisco", en: "Cisco switching" }, items: ["Catalyst", "VLAN / 802.1Q", "LACP", "STP", "StackWise"] },
         { name: { vi: "Quản lý tập trung và phản ứng sự cố", en: "Central management and response" }, items: ["Panorama", "Strata Cloud Manager", "Cortex XDR"] }
-      ],
-      example: {
-        vi: "Xử lý định tuyến cho dải SSL VPN giữa nhiều chi nhánh.",
-        en: "Fixed routing for SSL VPN ranges between several branches."
-      }
+      ]
     },
     {
       id: "sysadmin",
@@ -60,11 +56,7 @@ window.CV = {
         { name: { vi: "Ảo hoá và cloud", en: "Virtualization and cloud" }, items: ["Hyper-V", "VMware", "Hybrid cloud"] },
         { name: { vi: "Sao lưu và khôi phục", en: "Backup and recovery" }, items: ["Veeam", { vi: "Lịch G-F-S", en: "GFS retention" }, { vi: "Khôi phục thử", en: "Test restores" }, { vi: "Cấu hình firewall", en: "Firewall configs" }] },
         { name: { vi: "Quản lý thiết bị đầu cuối", en: "Endpoint management" }, items: ["Endpoint Central", { vi: "Bản vá", en: "Patching" }, { vi: "Rà soát mã độc", en: "Malware checks" }] }
-      ],
-      example: {
-        vi: "Ứng cứu sự cố trọng yếu trên SQL Server Failover Cluster.",
-        en: "Handled a critical incident on a SQL Server Failover Cluster."
-      }
+      ]
     }
   ],
 

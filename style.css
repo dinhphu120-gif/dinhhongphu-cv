@@ -202,8 +202,6 @@ mark { background: none; color: inherit; text-decoration: underline dashed 1.5px
 .groups ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .groups li { padding: 4px 12px; border-radius: 6px; background: var(--chip); font-weight: 600; transition: transform .2s var(--ease), background-color .2s, color .2s; }
 .groups li:hover { transform: translateY(-2px); background: var(--wire); color: #0b1a22; }
-.example { padding: 14px 20px; margin-top: 20px; border-radius: 10px; background: var(--chip); }
-.example p { margin-top: 2px; max-width: 60ch; }
 
 
 .stage { grid-column: 2; grid-row: 1 / span 2; pointer-events: none; }
@@ -345,7 +343,6 @@ mark { background: none; color: inherit; text-decoration: underline dashed 1.5px
   .skill .groups > div::after { top: 13px; }
   .skill .groups ul { gap: 6px; margin-top: 2px; }
   .skill .groups li { padding: 3px 9px; font-size: .95rem; }
-  .skill .example { margin-top: 12px; padding: 10px 16px; }
   .skill { padding-block: calc(var(--bar-h) + 8px) 20px; }
   .skill .port { margin-bottom: 8px; }
   .panel { padding-block: 22px; }
@@ -354,7 +351,6 @@ mark { background: none; color: inherit; text-decoration: underline dashed 1.5px
   .groups > div { padding-block: 8px; }
   .groups > div::before { top: 20px; }
   .groups > div::after { top: 16px; }
-  .example { margin-top: 14px; }
 }
 @media (max-width: 1240px) { .photo { width: 120px; height: 120px; } .who { gap: 20px; } }
 @media (max-width: 900px) {
@@ -434,8 +430,6 @@ mark { background: none; color: inherit; text-decoration: underline dashed 1.5px
   .groups > div { display: grid; grid-template-columns: 2fr 5fr; gap: 12px; padding-block: 2px; border-bottom: 1px solid var(--line); }
   .groups ul { gap: 4px; margin: 0; }
   .groups li { padding: 0 6px; }
-  .example { margin-top: 5pt; padding: 0; background: none; }
-  .example p { margin: 0; }
   .wide { display: block; }
   .history { display: block; margin-top: 14pt; }
   .history h3 { break-after: avoid; }

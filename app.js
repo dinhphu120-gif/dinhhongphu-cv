@@ -11,8 +11,8 @@
   }
 
   const UI = {
-    vi: { me: "Thông tin cá nhân", skip: "Tới nội dung chính", language: "Ngôn ngữ", nav: "Các mục", rack: "Sơ đồ hệ thống: chọn mảng kỹ năng", skills: "Kỹ năng", mail: "Gửi email", mailing: "Đang mở email", copyHand: "Chọn email để chép bằng tay", copy: "Sao chép email", copied: "Đã sao chép", copyFail: "Trình duyệt chặn sao chép. Hãy chọn email rồi chép bằng tay.", noEmail: "Chưa có email. Hãy điền trong content.js trước.", email: "Email", phone: "Điện thoại", birthday: "Ngày sinh", location: "Địa chỉ", example: "Việc tiêu biểu", experience: "Kinh nghiệm", certificates: "Chứng chỉ", education: "Học vấn", languages: "Ngoại ngữ", soft: "Kỹ năng mềm", theme: "Đổi nền sáng/tối", other: "Switch to English" },
-    en: { me: "Personal info", skip: "Skip to main content", language: "Language", nav: "Sections", rack: "System map: choose a skill area", skills: "Skills", mail: "Send email", mailing: "Opening email", copyHand: "Select the email to copy it by hand", copy: "Copy email", copied: "Copied", copyFail: "The browser blocked copying. Select the email and copy it by hand.", noEmail: "No email yet. Add it in content.js first.", email: "Email", phone: "Phone", birthday: "Date of birth", location: "Address", example: "Example of my work", experience: "Experience", certificates: "Certificates", education: "Education", languages: "Languages", soft: "Soft skills", theme: "Switch light/dark", other: "Chuyển sang tiếng Việt" }
+    vi: { me: "Thông tin cá nhân", skip: "Tới nội dung chính", language: "Ngôn ngữ", nav: "Các mục", rack: "Sơ đồ hệ thống: chọn mảng kỹ năng", skills: "Kỹ năng", mail: "Gửi email", mailing: "Đang mở email", copyHand: "Chọn email để chép bằng tay", copy: "Sao chép email", copied: "Đã sao chép", copyFail: "Trình duyệt chặn sao chép. Hãy chọn email rồi chép bằng tay.", noEmail: "Chưa có email. Hãy điền trong content.js trước.", email: "Email", phone: "Điện thoại", birthday: "Ngày sinh", location: "Địa chỉ", experience: "Kinh nghiệm", certificates: "Chứng chỉ", education: "Học vấn", languages: "Ngoại ngữ", soft: "Kỹ năng mềm", theme: "Đổi nền sáng/tối", other: "Switch to English" },
+    en: { me: "Personal info", skip: "Skip to main content", language: "Language", nav: "Sections", rack: "System map: choose a skill area", skills: "Skills", mail: "Send email", mailing: "Opening email", copyHand: "Select the email to copy it by hand", copy: "Copy email", copied: "Copied", copyFail: "The browser blocked copying. Select the email and copy it by hand.", noEmail: "No email yet. Add it in content.js first.", email: "Email", phone: "Phone", birthday: "Date of birth", location: "Address", experience: "Experience", certificates: "Certificates", education: "Education", languages: "Languages", soft: "Soft skills", theme: "Switch light/dark", other: "Chuyển sang tiếng Việt" }
   };
 
   const store = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { /* bộ nhớ bị chặn */ } };
@@ -82,7 +82,6 @@
       <dl class="groups">${each(s.groups, g => `
         <div><dt>${t(g.name)}</dt><dd><ul>${each(g.items, i => `<li>${t(i)}</li>`)}</ul></dd></div>`)}
       </dl>
-      ${raw(s.example) ? `<div class="example"><h3>${ui.example}</h3><p>${t(s.example)}</p></div>` : ""}
     </div></section>`;
 
   // Khối cuối trang: có icon thì mỗi mục đứng cạnh một ô icon, không có thì xếp thành thẻ nhỏ
